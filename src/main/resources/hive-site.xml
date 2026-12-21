@@ -1,0 +1,65 @@
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+  <property>
+    <name>javax.jdo.option.ConnectionURL</name>
+    <value>jdbc:mysql://192.168.152.141:3306/hive?createDatabaseIfNotExist=true&amp;useSSL=false</value>
+    <description>Metadata store connection URL</description>
+  </property>
+  <property>
+    <name>javax.jdo.option.ConnectionDriverName</name>
+    <value>com.mysql.jdbc.Driver</value>
+    <description>Metadata store JDBC driver</description>
+  </property>
+  <property>
+    <name>javax.jdo.option.ConnectionUserName</name>
+    <value>root</value>
+    <description>Metadata store username</description>
+  </property>
+  <property>
+    <name>javax.jdo.option.ConnectionPassword</name>
+    <value>585972@Wu</value>
+    <description>Metadata store password</description>
+  </property>
+  <!-- hive默认在hdfs的工作目录 -->
+    <property>
+        <name>hive.metastore.warehouse.dir</name>
+        <value>/user/hive/warehouse</value>
+    </property>
+    <!-- 指定hiveserver2连接的host -->
+    <property>
+        <name>hive.server2.thrift.bind.host</name>
+        <value>192.168.152.141</value>
+    </property>
+<!-- 指定hiveserver2连接的端口号 -->
+    <property>
+        <name>hive.server2.thrift.port</name>
+        <value>10000</value>
+    </property>
+    <property>
+        <name>hive.metastore.uris</name>
+        <value>thrift://192.168.152.141:9083</value>
+    </property>
+<!-- hiveserver2的高可用参数，如果不开会导致了开启tez session导致hiveserver2无法启动 -->
+   <property>
+      <name>hive.server2.active.passive.ha.enable</name>
+      <value>true</value>
+   </property>
+ <!--解决Error initializing notification event poll问题-->
+   <property>
+      <name>hive.metastore.event.db.notification.api.auth</name>
+      <value>false</value>
+   </property>
+ 
+<property>
+    <name>hive.server2.enable.doAs</name>
+    <value>false</value>
+    <description>
+      Setting this property to true will have HiveServer2 execute
+      Hive operations as the user making the calls to it.
+    </description>
+  </property>
+
+
+
+ 
+</configuration>
